@@ -1,0 +1,17 @@
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+--- 1. NOT NULL violation
+psql:constraints.sql:21: ERROR:  null value in column "name" of relation "customers_v2" violates not-null constraint
+DETAIL:  Failing row contains (2, null, x@example.com).
+--- 2. UNIQUE violation
+psql:constraints.sql:24: ERROR:  duplicate key value violates unique constraint "customers_v2_email_key"
+DETAIL:  Key (email)=(arun@example.com) already exists.
+--- 3. FOREIGN KEY violation
+psql:constraints.sql:27: ERROR:  insert or update on table "orders_v2" violates foreign key constraint "orders_v2_customer_id_fkey"
+DETAIL:  Key (customer_id)=(999) is not present in table "customers_v2".
+--- 4. CHECK violation
+psql:constraints.sql:30: ERROR:  new row for relation "orders_v2" violates check constraint "orders_v2_amount_check"
+DETAIL:  Failing row contains (3, 1, -50.00).

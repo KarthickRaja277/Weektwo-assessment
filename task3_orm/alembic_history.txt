@@ -1,0 +1,21 @@
+=== alembic history ===
+Rev: 0002 (head)
+Parent: 0001
+Path: /home/claude/week2_assessment/task3_orm/alembic/versions/0002_add_phone_to_customers.py
+
+    add phone to customers
+    
+    Revision ID: 0002
+    Revises: 0001
+    Create Date: 2026-12-18 05:03:20.423665
+
+Rev: 0001
+Parent: <base>
+Path: /home/claude/week2_assessment/task3_orm/alembic/versions/0001_create_customers_products_orders.py
+
+    create customers products orders
+    
+    Revision ID: 0001
+    Revises: 
+    Create Date: 2026-12-18 05:03:06.658254
+

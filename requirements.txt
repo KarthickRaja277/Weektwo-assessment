@@ -1,0 +1,12 @@
+sqlalchemy>=2.0
+psycopg2-binary
+alembic
+pymongo
+mongomock
+fastapi
+uvicorn
+httpx
+python-multipart
+python-dotenv
+pydantic[email]
+pytest

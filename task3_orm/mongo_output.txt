@@ -1,0 +1,4 @@
+Inserted 5 events
+Mongo totals: customer 1 -> 1300 (2 events)
+Mongo totals: customer 2 -> 1200 (2 events)
+Mongo totals: customer 3 -> 450 (1 events)

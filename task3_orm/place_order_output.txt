@@ -1,0 +1,5 @@
+Pool: Pool size: 5  Connections in pool: 1 Current Overflow: -4 Current Checked out connections: 0
+Order placed: order_id=1, stock 10 -> 8
+Forced failure: forced failure after stock update -> rolled back, stock still 10
+Insufficient stock: only 10 in stock, requested 999 -> rolled back, stock still 10
+Orders in DB: 1 (only the successful one)

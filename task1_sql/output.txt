@@ -1,0 +1,58 @@
+psql:task1_sql/analysis.sql:5: NOTICE:  table "orders" does not exist, skipping
+psql:task1_sql/analysis.sql:5: NOTICE:  table "products" does not exist, skipping
+psql:task1_sql/analysis.sql:5: NOTICE:  table "customers" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 4
+INSERT 0 9
+INSERT 0 2
+--- Q1: total sales per customer, only customers above 1000 (JOIN + GROUP BY + HAVING)
+ id | name  | total_sales 
+----+-------+-------------
+  3 | Rahul |     1600.00
+  1 | Arun  |     1550.00
+  2 | Priya |     1350.00
+(3 rows)
+
+--- Q2: customers who have never ordered (LEFT JOIN ... IS NULL)
+ id | name  |   city    
+----+-------+-----------
+  4 | Divya | Bangalore
+(1 row)
+
+--- Q3: top customer per city (CTE + ROW_NUMBER)
+  city   | name  | total_sales 
+---------+-------+-------------
+ Chennai | Rahul |     1600.00
+ Mumbai  | Priya |     1350.00
+(2 rows)
+
+--- Q4: rank orders per customer by amount (ROW_NUMBER) and previous order amount (LAG)
+ customer_id | order_id | ordered_at | amount | amount_rank | previous_order_amount 
+-------------+----------+------------+--------+-------------+-----------------------
+           1 |      101 | 2026-01-05 | 700.00 |           1 |                      
+           1 |      102 | 2026-02-10 | 600.00 |           2 |                700.00
+           1 |      107 | 2026-03-05 | 250.00 |           3 |                600.00
+           2 |      103 | 2026-01-20 | 300.00 |           2 |                      
+           2 |      104 | 2026-02-14 | 900.00 |           1 |                300.00
+           2 |      108 | 2026-03-12 | 150.00 |           3 |                900.00
+           3 |      105 | 2026-02-18 | 450.00 |           2 |                      
+           3 |      106 | 2026-03-02 | 800.00 |           1 |                450.00
+           3 |      109 | 2026-03-20 | 350.00 |           3 |                800.00
+(9 rows)
+
+--- Q5: JSONB - Dell products (@>) and RAM extracted with ->>
+ id |   name   | ram 
+----+----------+-----
+  1 | Laptop A | 16
+(1 row)
+
+--- Q5b: RAM and brand for all products
+   name   | brand | ram_gb 
+----------+-------+--------
+ Laptop A | Dell  |     16
+ Laptop B | HP    |      8
+(2 rows)
+

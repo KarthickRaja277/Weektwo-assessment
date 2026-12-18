@@ -1,0 +1,3 @@
+get_orders(1)          -> 2 rows (normal input)
+get_orders('1 OR 1=1') -> 0 rows   <- injection blocked
+UNSAFE version with same input -> 200000 rows (whole table leaked!)

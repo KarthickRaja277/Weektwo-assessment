@@ -1,0 +1,12 @@
+tests/test_api.py::test_create_and_get_customer_success PASSED           [  9%]
+tests/test_api.py::test_list_customers_pagination PASSED                 [ 18%]
+tests/test_api.py::test_update_and_delete_customer PASSED                [ 27%]
+tests/test_api.py::test_missing_api_key_returns_401 PASSED               [ 36%]
+tests/test_api.py::test_wrong_api_key_returns_403 PASSED                 [ 45%]
+tests/test_api.py::test_get_unknown_customer_returns_404 PASSED          [ 54%]
+tests/test_api.py::test_duplicate_email_returns_409 PASSED               [ 63%]
+tests/test_api.py::test_invalid_email_returns_422 PASSED                 [ 72%]
+tests/test_api.py::test_webhook_valid_signature_returns_200 PASSED       [ 81%]
+tests/test_api.py::test_webhook_tampered_body_returns_401 PASSED         [ 90%]
+tests/test_client.py::test_fetch_all_paginates_refreshes_token_and_sleeps_on_rate_limit PASSED [100%]
+======================== 11 passed, 1 warning in 0.16s =========================
